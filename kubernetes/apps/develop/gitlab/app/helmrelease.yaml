@@ -1,4 +1,4 @@
----
+7---
 # yaml-language-server: $schema=https://raw.githubusercontent.com/fluxcd-community/flux2-schemas/main/helmrelease-helm-v2.json
 apiVersion: helm.toolkit.fluxcd.io/v2
 kind: HelmRelease
@@ -191,10 +191,10 @@ spec:
         workerProcesses: 2
         resources:
           limits:
-            memory: 2Gi # roughly, 1.5GB/worker
+            memory: 4Gi # roughly, 1.5GB/worker
           requests:
             cpu: 150m # requests.cpu <= workerProcesses
-            memory: 1.25Gi # roughly, 1.25GB/worker
+            memory: 2.5Gi # roughly, 1.25GB/worker
     # Disable things we handle by ourselves
     postgresql:
       install: false
