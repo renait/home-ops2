@@ -15,12 +15,15 @@ spec:
         name: gitlab
         namespace: flux-system
       interval: 15m
-  timeout: 30m
+  timeout: 15m
   install:
     remediation:
       retries: 3
   upgrade:
     cleanupOnFail: true
+    strategy:
+      name: RetryOnFailure
+      retryInterval: 10m # Tries upgrading again every 10 minutes    
     remediation:
       retries: 3
   uninstall:
