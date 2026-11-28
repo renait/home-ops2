@@ -188,7 +188,7 @@ spec:
         minReplicas: 1
         maxReplicas: 2
         # https://gitlab.com/gitlab-org/charts/gitlab/-/blob/master/examples/ref/2k.yaml
-        workerProcesses: 0
+        workerProcesses: 2
         resources:
           limits:
             memory: 2Gi # roughly, 1.5GB/worker
