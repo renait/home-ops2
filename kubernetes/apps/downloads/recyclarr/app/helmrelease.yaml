@@ -40,7 +40,7 @@ spec:
               repository: ghcr.io/recyclarr/recyclarr
               tag: 9.0.0
             command:
-						  - recyclarr
+              - recyclarr
             args:
               - sync
             envFrom:
