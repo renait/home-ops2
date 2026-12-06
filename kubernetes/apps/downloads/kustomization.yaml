@@ -15,7 +15,7 @@ resources:
   - sonarr/ks.yaml
   - lidarr/ks.yaml
   - readarr/ks.yaml
-  - overseerr/ks.yaml
+  - seerr/ks.yaml
   - bazarr/ks.yaml
   - recyclarr/ks.yaml
   - spottarr/ks.yaml
