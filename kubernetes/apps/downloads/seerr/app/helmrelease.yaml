@@ -70,17 +70,15 @@ spec:
         className: internal
         hosts:
           - host: "${HOSTNAME}"
-            paths:
+            paths: &paths
               - path: /
                 service:
                   identifier: app
                   port: http
-          - host: "seerr.${SECRET_DOMAIN}"
-            paths:
-              - path: /
-                service:
-                  identifier: app
-                  port: http
+          - host: "overseerr.${SECRET_DOMAIN}"
+            paths: *paths
+          - host: "ombi.${SECRET_DOMAIN}"
+            paths: *paths
         tls:
           - hosts:
               - "${HOSTNAME}"
