@@ -1,12 +1,12 @@
 ---
-# yaml-language-server: $schema=https://raw.githubusercontent.com/recyclarr/recyclarr/refs/tags/v8.0.0/schemas/config-schema.json
+# yaml-language-server: $schema=https://raw.githubusercontent.com/recyclarr/recyclarr/refs/tags/v9.0.0/schemas/config-schema.json
 sonarr:
   series:
     base_url: http://sonarr.downloads.svc.cluster.local:8989
     api_key: !env_var SONARR_API_KEY
-
     delete_old_custom_formats: true
-
+    quality_definition:
+      type: series
     quality_profiles:
       - name: WEB-1080p
         trash_id: 72dae194fc92bf828f32cde7744e51a1
@@ -16,7 +16,6 @@ sonarr:
         trash_id: c4cadd6b35b95f62c3d47a408e53e2f7
         reset_unmatched_scores:
           enabled: true
-
     custom_formats:
       - # FLUX trumps REPACKS
         trash_ids:
@@ -38,9 +37,9 @@ radarr:
   movies:
     base_url: http://radarr.downloads.svc.cluster.local:7878
     api_key: !env_var RADARR_API_KEY
-
     delete_old_custom_formats: true
-
+    quality_definition:
+      type: sqp-uhd
     quality_profiles:
       - name: SQP-1 (1080p)
         trash_id: 0896c29d74de619df168d23b98104b22
@@ -67,7 +66,6 @@ radarr:
               - Bluray-1080p
               - WEBRip-1080p
               - WEBDL-1080p
-
     custom_formats:
       - # Unwanted
         trash_ids:
