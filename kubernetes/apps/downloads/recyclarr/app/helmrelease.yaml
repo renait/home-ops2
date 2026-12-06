@@ -33,6 +33,7 @@ spec:
               repository: ghcr.io/recyclarr/recyclarr
               tag: 9.0.0
             env:
+              TZ: ${TIMEZONE}
               RECYCLARR_DATA_DIR: /data
             envFrom:
               - secretRef:
