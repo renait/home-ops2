@@ -91,7 +91,7 @@ spec:
                 subPath: data
       config-file:
         type: configMap
-        name: recyclarr-configmap
+        name: recyclarr
         globalMounts:
           - path: /config/recyclarr.yml
             subPath: recyclarr.yml
