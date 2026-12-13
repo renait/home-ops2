@@ -7,3 +7,11 @@ metadata:
     kustomize.toolkit.fluxcd.io/prune: disabled
     pgo-enabled: "true"
     goldilocks.fairwinds.com/enabled: "true"
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: nexus
+  labels:
+    kustomize.toolkit.fluxcd.io/prune: disabled
+    goldilocks.fairwinds.com/enabled: "true"
