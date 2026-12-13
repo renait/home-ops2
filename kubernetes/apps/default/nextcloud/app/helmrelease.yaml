@@ -91,22 +91,7 @@ spec:
             'allow_local_remote_servers' => true,
             'default_phone_region' => 'NL',
           ); ?>
-        # !! override default externalRedis config because there's no support for REDIS_DATABASE.
-#        redis.config.php: |-
-#          <?php
-#          $CONFIG = array(
-#            'memcache.distributed' => '\OC\Memcache\Redis',
-#            'memcache.locking' => '\OC\Memcache\Redis',
-#            'redis' => array(
-#              'host' => getenv('REDIS_HOST'),
-#              'port' => getenv('REDIS_HOST_PORT') ?: 6379,
-#              'dbindex' => getenv('REDIS_DATABASE') ?: 0,
-#              'password' => getenv('REDIS_PASSWORD'),
-#            ),
-#          );
       datadir: /var/www/html/data
-#      defaultConfigs:
-#        redis.config.php: false
       mail:
         enabled: true
         smtp:
@@ -129,12 +114,6 @@ spec:
           value: &redisHost nextcloud-dragonfly.default.svc.cluster.local.
         - name: REDIS_HOST_PORT
           value: &redisPort "6379"
-#        - name: REDIS_HOST
-#          value: &redisHost dragonfly.database.svc.cluster.local
-#        - name: REDIS_HOST_PORT
-#          value: &redisPort "6379"
-#        - name: REDIS_DATABASE
-#          value: "3"
 
       extraInitContainers:
         - name: wait-database
@@ -193,20 +172,6 @@ spec:
         passwordKey: password
         hostKey: host
         databaseKey: dbname
-
-    ##
-    ## External Redis configuration. Do not enable since there's no support for REDIS_DATABASE.
-    ##
-#    externalRedis:
-#      enabled: true
-#
-#      host: *redisHost
-#      port: *redisPort
-
-#      existingSecret:
-#        enabled: true
-#        secretName: ${APP}-redis
-#        passwordKey: NEXTCLOUD_REDIS_PASSWORD
 
     ## Cronjob to execute Nextcloud background tasks
     ## ref: https://docs.nextcloud.com/server/latest/admin_manual/configuration_server/background_jobs_configuration.html#cron
