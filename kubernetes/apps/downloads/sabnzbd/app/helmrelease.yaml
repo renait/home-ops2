@@ -77,7 +77,12 @@ spec:
                 memory: 300Mi
               limits:
                 memory: 600Mi
-
+            securityContext:
+              allowPrivilegeEscalation: false
+              readOnlyRootFilesystem: true
+              capabilities:
+                drop:
+                  - ALL
     service:
       app:
         controller: *app
@@ -113,3 +118,12 @@ spec:
             app: # the container with the "main" identifier
               - path: /data/usenet
                 subPath: usenet
+      tmpfs:
+        type: emptyDir
+        globalMounts:
+          - path: /config/logs
+            subPath: logs
+          - path: /tmp
+            subPath: tmp
+          - path: /scripts
+            subPath: scripts
