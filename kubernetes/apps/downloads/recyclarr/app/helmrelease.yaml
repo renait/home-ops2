@@ -99,3 +99,5 @@ spec:
             readOnly: true
           - path: /config/settings.yml
             subPath: settings.yml
+      tmp:
+        type: emptyDir
